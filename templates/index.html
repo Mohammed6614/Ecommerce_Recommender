@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero p-4 mb-4">
+  <div class="d-flex flex-column justify-content-center align-items-start">
+    <h1 class="mb-2">Next-gen E-commerce Hub</h1>
+    <p class="lead">Discover products curated by your own taste — powered by smart personalized recommendations.</p>
+    <a class="btn btn-primary" href="#catalog">Shop now</a>
+  </div>
+</section>
+
+<h2 id="catalog" class="mb-3">Product catalog</h2>
+<div class="product-grid">
+  {% for product in products %}
+  <div class="card h-100 shadow-lg p-3">
+    {% if product.image_url %}
+    <img src="{{ product.image_url }}" class="card-img-top rounded-3" alt="{{ product.name }}" style="object-fit: cover; height: 180px;" loading="lazy">
+    {% endif %}
+    <div class="card-body">
+      <h5 class="card-title">{{ product.name }}</h5>
+      <p class="card-text text-muted">{{ product.description }}</p>
+      <p><strong>${{ '%.2f'|format(product.price) }}</strong></p>
+      <a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn-primary">View details</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+{% if recommendations %}
+<hr>
+<h2 class="mt-4">Recommendations for you</h2>
+<div class="product-grid">
+  {% for product in recommendations %}
+  <div class="card recommendation-card h-100 shadow-lg p-3 border-0">
+    <div class="card-body">
+      <h5 class="card-title">{{ product.name }}</h5>
+      <p class="card-text text-muted">{{ product.description }}</p>
+      <p><strong>${{ '%.2f'|format(product.price) }}</strong></p>
+      <a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn-success">Explore</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+<footer>Powered by intelligent recommendations &bull; a polished front-end UI</footer>
+{% endblock %}

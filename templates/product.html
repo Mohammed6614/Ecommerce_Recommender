@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="p-3 rounded-4 mb-4" style="background: rgba(31,41,55,.65);">
+{% if product.image_url %}
+  <img src="{{ product.image_url }}" alt="{{ product.name }}" class="w-100 rounded-4 mb-3" style="max-height: 340px; object-fit: cover;" loading="lazy">
+{% endif %}
+<h1>{{ product.name }}</h1>
+<p class="text-muted">{{ product.description }}</p>
+<p><strong>Price:</strong> ${{ '%.2f'|format(product.price) }}</strong></p>
+{% if session.get('user_id') %}
+<form method="post" class="mb-3">  <div class="mb-3">
+    <label for="rating" class="form-label">Your Rating</label>
+    <select name="rating" id="rating" class="form-select">
+      {% for value in range(1, 6) %}
+      <option value="{{ value }}" {% if current_rating == value %}selected{% endif %}>{{ value }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button class="btn btn-primary">Submit Rating</button>
+</form>
+{% else %}
+<p class="text-muted">Login to rate this product.</p>
+{% endif %}
+<a href="{{ url_for('index') }}" class="btn btn-secondary">Back to catalog</a>
+{% endblock %}
